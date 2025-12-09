@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Clients</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ================================================
+   GLOBAL BEAUTY
+================================================ */
+
+:root {
+  --primary: #b64242;
+  --primary-soft: #c97979;
+  --dark: #2b2b2b;
+  --light: #ffffff;
+  --bg: #faf5f5;
+  --radius: 16px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.5px;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 50px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.underline {
+  width: 80px;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary), var(--primary-soft));
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ================================================
+   NAVBAR
+================================================ */
+
+/* ================================================
+   NAVBAR WITH HOVER UNDERLINE & FILL
+================================================ */
+
+.custom-nav {
+  background: rgba(232, 105, 105, 0.55);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+}
+
+.navbar-brand {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--light);
+}
+
+.nav-link {
+  position: relative; /* needed for underline effect */
+  color: #ffffff !important;
+  font-size: 18px;
+  margin-left: 20px;
+  padding: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Underline effect */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  left: 0;
+  bottom: -5px;
+  background: var(--primary-soft);
+  border-radius: 5px;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Hover effect: underline expands and link background fills */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--light) !important;
+  background: var(--primary-soft);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+/* CLIENT CARDS GRID */
+.clients {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 90px auto 20px;
+}
+
+.client-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.client-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.client-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.client-card .info {
+    padding: 15px;
+}
+
+.client-card .info h3 {
+    margin: 0 0 8px 0;
+    color: #d24571;
+    font-size: 18px;
+}
+
+.client-card .info p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* MOBILE FIXES */
+@media (max-width: 480px) {
+
+    .navbar-brand {
+        font-size: 22px;
+    }
+
+    .nav-link {
+        font-size: 15px;
+        margin-left: 0;
+        padding-left: 5px;
+    }
+
+    .clients {
+        padding: 10px;
+        margin-top: 80px;
+        grid-template-columns: 1fr;
+    }
+
+    .client-card img {
+        height: 150px;
+    }
+
+    .client-card .info h3 {
+        font-size: 16px;
+    }
+
+    .client-card .info p {
+        font-size: 13px;
+    }
+}
+
+/* FOOTER */
+.footer {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 40px 0;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+    color: #ff4d4d;
+    margin-bottom: 15px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.footer-bottom p {
+    color: #777;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top custom-nav">
+  <div class="container">
+    <a class="navbar-brand" href="#">Wedding Life</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fas fa-bars text-white"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="Home.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="Vender.html" class="nav-link">Vendor</a></li>
+        <li class="nav-item"><a href="#Clients" class="nav-link">Clients</a></li>
+        <li class="nav-item"><a href="Contact.html" class="nav-link">Contact</a></li>
+        <li class="nav-item"><a href="Blog.html" class="nav-link">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- CLIENTS GRID -->
+<div class="clients">
+
+    <div class="client-card">
+        <img src="https://www.brides.com/thmb/LMyiMPxRFx82BLiHZC8lySJFnGo=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/marriage-pose-photo-recirc-kyle-john-1-29-4f97523aa049471992292e8d6ddc41ee.jpg">
+        <div class="info">
+            <h3>John & Sarah</h3>
+            <p>"Thank you for capturing our special day so beautifully!"</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://images.unsplash.com/photo-1551963474-cc9e699de3b4">
+        <div class="info">
+            <h3>Michael & Emma</h3>
+            <p>"The decorations were magical, and the photos are stunning!"</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://www.weddingforward.com/wp-content/uploads/2025/06/outdoor-wedding-photos-bride-and-groom-sitting-on-the-chapel-stairs-jackiesiggardphotovideo.jpg">
+        <div class="info">
+            <h3>Daniel & Olivia</h3>
+            <p>"Everything was perfect, and the team was amazing!"</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://jesseeallenphotography.com/wp-content/uploads/sites/24128/2022/06/backyard-wedding-ideas-lake-erie-wedding_0045.jpg">
+        <div class="info">
+            <h3>James & Emily</h3>
+            <p>"Highly recommend! Every detail was handled beautifully."</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://laurenbakerphoto.com/wp-content/uploads/2024/03/Wedding-2023.06.05-Visualist-Retreat-109-scaled.jpg">
+        <div class="info">
+            <h3>David & Sophia</h3>
+            <p>"Our wedding was perfect, thanks to this amazing team!"</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://www.eivans.com/wp-content/uploads/2023/08/Eivans-2-1.jpg">
+        <div class="info">
+            <h3>Alex & Chloe</h3>
+            <p>"Memorable experience! Everything went smoothly."</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://djd.ie/wp-content/uploads/2024/10/EN-Wed-0397.jpg">
+        <div class="info">
+            <h3>Lucas & Mia</h3>
+            <p>"Amazing photography and decorations! Truly unforgettable."</p>
+        </div>
+    </div>
+
+    <div class="client-card">
+        <img src="https://kmattssonphotography.com/wp-content/uploads/2024/03/aldwark-manor-wedding-25.jpg">
+        <div class="info">
+            <h3>Ryan & Lily</h3>
+            <p>"Everything was handled perfectly. Loved every moment!"</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Lovely Decoration</h3>
+      <p>We transform your celebrations into unforgettable experiences.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <p><i class="bi bi-envelope-fill"></i> info@lovelydecor.com</p>
+      <p><i class="bi bi-facebook"></i> Lovely Decoration</p>
+      <p><i class="bi bi-telegram"></i> Lovely Decoration</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Lovely Decoration. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- FIXED: Bootstrap JS (Required for Mobile Navbar) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Vendors</title>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+
+/* ================================================
+   GLOBAL BEAUTY
+================================================ */
+
+:root {
+  --primary: #b64242;
+  --primary-soft: #c97979;
+  --dark: #2b2b2b;
+  --light: #ffffff;
+  --bg: #faf5f5;
+  --radius: 16px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.5px;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 50px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.underline {
+  width: 80px;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary), var(--primary-soft));
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ================================================
+   NAVBAR
+================================================ */
+
+/* ================================================
+   NAVBAR WITH HOVER UNDERLINE & FILL
+================================================ */
+
+.custom-nav {
+  background: rgba(232, 105, 105, 0.55);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+}
+
+.navbar-brand {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--light);
+}
+
+.nav-link {
+  position: relative; /* needed for underline effect */
+  color: #ffffff !important;
+  font-size: 18px;
+  margin-left: 20px;
+  padding: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Underline effect */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  left: 0;
+  bottom: -5px;
+  background: var(--primary-soft);
+  border-radius: 5px;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Hover effect: underline expands and link background fills */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--light) !important;
+  background: var(--primary-soft);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+/* VENDORS GRID */
+.vendors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    max-width: 1200px;
+    margin: 100px auto 0 auto;
+}
+
+.vendor-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.vendor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.vendor-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.vendor-card .info {
+    padding: 15px;
+}
+
+.vendor-card .info h3 {
+    color: #d24571;
+}
+
+/* MOBILE FIXES */
+@media(max-width: 480px) {
+    .nav-link {
+        margin-left: 0;
+    }
+    .vendor-card img {
+        height: 150px;
+    }
+}
+
+/* FOOTER */
+.footer {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 50px 0;
+  margin-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-section {
+  width: 30%;
+  min-width: 250px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  color: #ff4d4d;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top custom-nav">
+    <div class="container">
+        <a class="navbar-brand" href="#">Wedding Life</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <i class="fas fa-bars text-white"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a href="Home.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#Vendor" class="nav-link">Vendor</a></li>
+                <li class="nav-item"><a href="Clients.html" class="nav-link">Clients</a></li>
+                <li class="nav-item"><a href="Contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="Blog.html" class="nav-link">Blog</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- VENDORS SECTION -->
+<div class="vendors">
+    <div class="vendor-card">
+        <img src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg">
+        <div class="info">
+            <h3>Blooming Flowers</h3>
+            <p>Beautiful floral arrangements to make your day magical.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://english-wedding.com/wp-content/uploads/2023/02/Peak-District-wedding-photographer-Tom-Hodgson-0319-17113761-Andy-Pip-wedding.jpg">
+        <div class="info">
+            <h3>Memories Photography</h3>
+            <p>Capture your precious moments with professional photography.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://cdn0.weddingwire.com/vendor/804667/3_2/960/jpg/mi-j-wed-512main22_51_766408-166284657877568.jpeg">
+        <div class="info">
+            <h3>Sweet Delights</h3>
+            <p>Custom wedding cakes that look and taste amazing.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://www.nyib.edu/wp-content/uploads/2018/04/BridalServices.jpg">
+        <div class="info">
+            <h3>Glamour Makeup</h3>
+            <p>Professional makeup artists to make you shine.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://f.hubspotusercontent40.net/hubfs/7082344/Events/Events%20Wedding%20Venues/Wedding%20Venues%20-%20Grand%20Lawn%20Gallery/New/Optimized/REC_1776-1.jpg">
+        <div class="info">
+            <h3>Dream Venue</h3>
+            <p>Beautiful locations for your special day.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://i.ytimg.com/vi/L38lCwOValI/maxresdefault.jpg">
+        <div class="info">
+            <h3>Melody Music</h3>
+            <p>Live bands and DJs for your event.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg">
+        <div class="info">
+            <h3>Charming Invites</h3>
+            <p>Creative wedding invitation designs.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://images.pexels.com/photos/775201/pexels-photo-775201.jpeg">
+        <div class="info">
+            <h3>Elegant Dresses</h3>
+            <p>Stunning bridal and bridesmaids dresses.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://cdn0.weddingwire.com/vendor/522660/3_2/1280/jpg/forever-memories-films-new-listing-logo_51_1066225-164546713355610.jpeg">
+        <div class="info">
+            <h3>Forever Films</h3>
+            <p>Professional videographers for your love story.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://images.pexels.com/photos/1619311/pexels-photo-1619311.jpeg">
+        <div class="info">
+            <h3>Lovely Decor</h3>
+            <p>Dreamy wedding decoration services.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://images.pexels.com/photos/302805/pexels-photo-302805.jpeg">
+        <div class="info">
+            <h3>Royal Rides</h3>
+            <p>Luxury transportation for your guests.</p>
+        </div>
+    </div>
+
+    <div class="vendor-card">
+        <img src="https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg">
+        <div class="info">
+            <h3>Delicious Catering</h3>
+            <p>Exquisite food services for your celebration.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Lovely Decoration</h3>
+      <p>We specialize in creating unforgettable celebrations with elegance and style.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <p><i class="bi bi-envelope-fill"></i> info@lovelydecor.com</p>
+      <p><i class="bi bi-facebook"></i> Lovely Decoration</p>
+      <p><i class="bi bi-telegram"></i> Lovely Decoration</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lovely Decoration. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- BOOTSTRAP JS (REQUIRED FOR NAVBAR) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: "Poppins", sans-serif;
+
+        background: url("https://images.pexels.com/photos/1024980/pexels-photo-1024980.jpeg") no-repeat center center/cover;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(240, 200, 255, 0.25);
+        backdrop-filter: blur(3px);
+    }
+
+    .container {
+        width: 380px;
+        background: rgba(255,255,255,0.75);
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        backdrop-filter: blur(12px);
+        position: relative;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align: center;
+        font-family: "Dancing Script", cursive;
+        font-size: 40px;
+        color: #a347b3;
+        margin-bottom: 20px;
+    }
+
+    label {
+        color: #6d2a71;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #d0a2dd;
+        margin-top: 5px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #c96bde;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        margin-top: 18px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #b85ad0;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 15px;
+        color: #6d2a71;
+    }
+
+    a {
+        color: #9f3bb3;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Create Your Love Account </h2>
+
+        <form action="login.html">
+            <label>Your Full Name</label>
+            <input type="text" required placeholder="Full Name">
+
+            <label>Email</label>
+            <input type="email" required placeholder="email">
+
+            <label>Password</label>
+            <input type="password" required placeholder="password">
+
+            <a href="Login.html"><button type="submit">Sign Up</button></a>
+        </form>
+    </div>
+</body>
+</html>

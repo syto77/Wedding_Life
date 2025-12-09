@@ -1,0 +1,429 @@
+/* ================================================
+   GLOBAL BEAUTY
+================================================ */
+
+:root {
+  --primary: #b64242;
+  --primary-soft: #c97979;
+  --dark: #2b2b2b;
+  --light: #ffffff;
+  --bg: #faf5f5;
+  --radius: 16px;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.5px;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 50px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.underline {
+  width: 80px;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary), var(--primary-soft));
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* ================================================
+   NAVBAR
+================================================ */
+
+/* ================================================
+   NAVBAR WITH HOVER UNDERLINE & FILL
+================================================ */
+
+.custom-nav {
+  background: rgba(232, 105, 105, 0.55);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+}
+
+.navbar-brand {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--light);
+}
+
+.nav-link {
+  position: relative; /* needed for underline effect */
+  color: #ffffff !important;
+  font-size: 18px;
+  margin-left: 20px;
+  padding: 5px 0;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Underline effect */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  left: 0;
+  bottom: -5px;
+  background: var(--primary-soft);
+  border-radius: 5px;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Hover effect: underline expands and link background fills */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--light) !important;
+  background: var(--primary-soft);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+
+/* ================================================
+   HERO SECTION
+================================================ */
+
+.hero {
+  height: 100vh;
+  padding: 20px;
+  background: linear-gradient(
+      rgba(0,0,0,0.55),
+      rgba(0,0,0,0.5)
+    ),
+    url("https://i.pinimg.com/1200x/e5/ab/0b/e5ab0b9f3907857502b3b36ae49108da.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 65px;
+  letter-spacing: 1px;
+  animation: fadeInZoom 1.3s ease-out forwards;
+}
+
+.hero-content p {
+  font-size: 22px;
+  opacity: 0.9;
+  margin-top: 10px;
+  animation: fadeInZoom 1.5s ease-out forwards;
+}
+
+@keyframes fadeInZoom {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ================================================
+   FEATURE CARDS
+================================================ */
+
+.feature-card {
+  border-radius: var(--radius);
+  padding: 30px;
+  background: linear-gradient(145deg, #fff5f5, #fffafa);
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-12px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-card h3 {
+  font-size: 26px;
+  color: var(--primary);
+}
+
+/* ================================================
+   VENDOR SECTION
+================================================ */
+
+.vendor-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.35s;
+  box-shadow: var(--shadow);
+}
+
+.vendor-box:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.vendor-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* ================================================
+   CLIENT TESTIMONIALS
+================================================ */
+
+.client-box {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+  text-align: center;
+}
+
+.client-box:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.client-img {
+  width: 100%;
+  height: 270px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+/* ================================================
+   TEAM SECTION
+================================================ */
+
+#team {
+  background: var(--bg);
+  text-align: center;
+}
+
+#team .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centers all cards */
+  gap: 30px; /* spacing between cards */
+}
+
+.team-card {
+  background: white;
+  padding: 30px;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  max-width: 320px; /* optional: keeps cards uniform */
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.team-img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--primary-soft);
+  box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-img {
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .team-card {
+    max-width: 260px;
+  }
+  .team-img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-padding {
+    padding: 60px 0;
+  }
+  .team-card {
+    max-width: 100%;
+  }
+}
+
+
+/* ================================================
+   CONTACT FORM
+================================================ */
+
+.contact-form input,
+.contact-form textarea {
+  border-radius: 14px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease-in-out;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 15px rgba(182, 66, 66, 0.3);
+}
+
+/* ================================================
+   BLOG SECTION
+================================================ */
+
+.blog-card {
+  background: linear-gradient(145deg, #fff5f5, #fffafa);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.blog-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* ================================================
+   BUTTONS
+================================================ */
+
+.btn-primary {
+  background: linear-gradient(135deg, #b64242, #c97979);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 25px;
+  box-shadow: 0 5px 15px rgba(182,66,66,0.2);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(182,66,66,0.3);
+}
+
+/* ================================================
+   RESPONSIVE SETTINGS
+================================================ */
+
+@media (max-width: 992px) {
+  .hero-content h1 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 36px;
+  }
+  .section-title {
+    font-size: 38px;
+  }
+  .vendor-img,
+  .client-img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 30px;
+  }
+  .team-img {
+    width: 150px;
+    height: 150px;
+  }
+  .section-padding {
+    padding: 60px 0;
+  }
+}
+.footer {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 50px 0;
+  margin-top: 40px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-section {
+  width: 30%;
+  min-width: 250px;
+  margin-bottom: 20px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  color: #ff4d4d;
+  margin-bottom: 15px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+  color: #ccc;
+  text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+  color: #ff4d4d;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  margin-top: 20px;
+}
+
+.footer-bottom p {
+  color: #777;
+  font-size: 14px;
+}
